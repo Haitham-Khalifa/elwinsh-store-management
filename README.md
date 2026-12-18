@@ -4,16 +4,33 @@ A full-stack, multi-branch retail, POS, repair desk, and analytics web applicati
 
 ---
 
+## Live Demo & Demo Accounts
+
+**Live App:** [https://elwinsh-store-management-84e83.containers.snapdeploy.app](https://elwinsh-store-management-84e83.containers.snapdeploy.app)
+
+> **Note:** Hosted on a free-tier container — the initial request may take 20–30 seconds to wake up. The public online store loads directly without signing in; open `/pos` or `/dashboard` to test the staff portals using the accounts below.
+
+| Role               | Username   | Password   | Scope                            |
+| :----------------- | :--------- | :--------- | :------------------------------- |
+| **Owner**          | `owner`    | `password` | All 3 Branches + Global Settings |
+| **Branch Manager** | `manager1` | `password` | Branch 1 (El Geish)              |
+| **Cashier**        | `cashier1` | `password` | Branch 1 (POS Terminal)          |
+| **Technician**     | `tech1`    | `password` | Branch 1 (Repair Desk)           |
+
+_(These same seed accounts are also used when running the project locally.)_
+
+---
+
 ## Architecture & Portals
 
 The application serves three distinct workspaces from a single modular Spring Boot backend with strict **Role-Based Access Control (RBAC)** and **server-side branch isolation**:
 
-| Portal | URL Scope | Allowed Roles | Core Capabilities |
-| :--- | :--- | :--- | :--- |
-| **Public Online Store** | `/`, `/store/**` | Public (Guest & Staff) | Bilingual EN/AR (LTR/RTL) catalog, live stock across 3 branches, product details, public repair ticket tracker, serial/phone warranty checker |
-| **POS & Repair Desk** | `/pos/**` | `CASHIER`, `TECHNICIAN`, `MANAGER`, `OWNER` | Live stock search, interactive checkout cart, dynamic VAT calculation, IMEI/serial warranty auto-registration, printable invoices & repair claim slips, repair workbench with live warranty verification |
-| **Management Dashboard** | `/dashboard/**` | `MANAGER`, `OWNER` | Financial KPIs (revenue, estimated gross profit, AOV), Chart.js revenue & payment analytics, low-stock & slow-moving alerts, inline branch restocking, master catalog CRUD, staff account management, CSV report exports |
-| **Owner Control Center** | `/dashboard/owner/**` | `OWNER` only | Cross-branch executive comparison across all 3 branches, live editable global `store_settings` (VAT rate, slow-moving threshold, bilingual receipt footers) |
+| Portal                   | URL Scope             | Allowed Roles                               | Core Capabilities                                                                                                                                                                                                        |
+| :----------------------- | :-------------------- | :------------------------------------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Public Online Store**  | `/`, `/store/**`      | Public (Guest & Staff)                      | Bilingual EN/AR (LTR/RTL) catalog, live stock across 3 branches, product details, public repair ticket tracker, serial/phone warranty checker                                                                            |
+| **POS & Repair Desk**    | `/pos/**`             | `CASHIER`, `TECHNICIAN`, `MANAGER`, `OWNER` | Live stock search, interactive checkout cart, dynamic VAT calculation, IMEI/serial warranty auto-registration, printable invoices & repair claim slips, repair workbench with live warranty verification                 |
+| **Management Dashboard** | `/dashboard/**`       | `MANAGER`, `OWNER`                          | Financial KPIs (revenue, estimated gross profit, AOV), Chart.js revenue & payment analytics, low-stock & slow-moving alerts, inline branch restocking, master catalog CRUD, staff account management, CSV report exports |
+| **Owner Control Center** | `/dashboard/owner/**` | `OWNER` only                                | Cross-branch executive comparison across all 3 branches, live editable global `store_settings` (VAT rate, slow-moving threshold, bilingual receipt footers)                                                              |
 
 ---
 
@@ -39,22 +56,28 @@ The application serves three distinct workspaces from a single modular Spring Bo
 ## Local Setup & Running
 
 ### 1. Prerequisites
+
 - JDK 25+
 - MariaDB Server running locally
 
 ### 2. Configure Database
+
 Create the database and configure credentials in `src/main/resources/application.properties`:
+
 ```sql
 CREATE DATABASE elwinsh_store CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
 ### 3. Run the Application
+
 ```bash
 ./mvnw spring-boot:run
 ```
-Open `http://localhost:8080/store` in your browser.
+
+Open `http://localhost:8080/store` in your browser and sign in using the [Demo Accounts](#live-demo--demo-accounts) listed above.
 
 ### 4. Run Automated Unit Tests
+
 ```bash
 # Run fast Mockito service unit tests (no database required)
 ./mvnw test -Dtest="DashboardService*Test"
@@ -63,13 +86,3 @@ Open `http://localhost:8080/store` in your browser.
 ./mvnw test
 ```
 
----
-
-## Development Seed Accounts
-
-| Role | Username | Password | Scope |
-| :--- | :--- | :--- | :--- |
-| **Owner** | `owner` | `password` | All 3 Branches + Global Settings |
-| **Branch Manager** | `manager1` | `password` | Branch 1 (El Geish) |
-| **Cashier** | `cashier1` | `password` | Branch 1 (POS Terminal) |
-| **Technician** | `tech1` | `password` | Branch 1 (Repair Desk) |
