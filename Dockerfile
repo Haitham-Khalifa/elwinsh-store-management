@@ -10,7 +10,7 @@ RUN mvn dependency:go-offline -B
 
 # Copy source code and build the production JAR (skip tests during image build)
 COPY src/ src/
-RUN mvn clean package -DskipTests -B
+RUN mvn package -DskipTests -B
 
 # Isolate the executable Spring Boot fat JAR (ignore any *-plain.jar)
 RUN find target -maxdepth 1 -name "*.jar" ! -name "*-plain.jar" -exec cp {} /app/app.jar \;
@@ -23,6 +23,7 @@ WORKDIR /app
 
 COPY --from=build /app/app.jar app.jar
 
+ENV SPRING_PROFILES_ACTIVE=prod
 EXPOSE 8080
 
 # Memory flags keep total JVM footprint (Heap + Metaspace + Stacks) safely under 512 MB
